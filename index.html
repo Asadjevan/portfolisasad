@@ -15,20 +15,44 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* --- NEW COLOR SCHEME VARIABLES --- */
+        /* ========================================= */
+        /* --- THEME VARIABLES --- */
+        /* ========================================= */
         :root {
-            --bg-color: #F9F8F6; /* Premium Cream */
-            --surface-color: #FFFFFF; /* Pure White */
-            --text-primary: #111111; /* Deep Black */
-            --text-secondary: #555555; /* Dark Gray */
-            --accent: #E65100; /* Vibrant Premium Orange */
-            --accent-hover: #BF360C; /* Darker Orange for Hover */
+            --bg-color: #F9F8F6;
+            --surface-color: #FFFFFF;
+            --text-primary: #111111;
+            --text-secondary: #555555;
+            --accent: #E65100; 
+            --accent-hover: #BF360C;
             --border: #E5E5E5;
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 20px 40px -10px rgba(230, 81, 0, 0.15);
+            --nav-bg: rgba(249, 248, 246, 0.9);
+            --card-bg: #FFFFFF;
+            --quote-card-bg: #F9F8F6;
+            --badge-bg: #f0f0f0;
+            --badge-text: #111111;
             --font-heading: 'Space Grotesk', sans-serif;
             --font-body: 'Inter', sans-serif;
             --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-            --shadow-hover: 0 20px 40px -10px rgba(230, 81, 0, 0.15); /* Orange-tinted shadow */
+        }
+
+        body.dark-mode {
+            --bg-color: #0A0A0A;
+            --surface-color: #161616;
+            --text-primary: #F9F8F6;
+            --text-secondary: #A0A0A0;
+            --accent: #FF6D00;
+            --accent-hover: #FF8A33;
+            --border: #2A2A2A;
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 20px 40px -10px rgba(255, 109, 0, 0.2);
+            --nav-bg: rgba(10, 10, 10, 0.9);
+            --card-bg: #1A1A1A;
+            --quote-card-bg: #121212;
+            --badge-bg: #333333;
+            --badge-text: #F9F8F6;
         }
 
         /* --- Global Styles --- */
@@ -49,12 +73,15 @@
             line-height: 1.6;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+            transition: background-color 0.4s ease, color 0.4s ease;
         }
 
         h1, h2, h3, h4 {
             font-family: var(--font-heading);
             font-weight: 700;
             line-height: 1.2;
+            color: var(--text-primary);
+            transition: color 0.4s ease;
         }
 
         a {
@@ -77,6 +104,7 @@
         section {
             padding: 6rem 0;
             position: relative;
+            transition: background-color 0.4s ease;
         }
 
         .section-title {
@@ -87,7 +115,6 @@
             display: inline-block;
         }
 
-        /* Orange Accent Underline */
         .section-title::after {
             content: '';
             position: absolute;
@@ -99,13 +126,13 @@
             border-radius: 2px;
         }
 
-        /* --- Premium Navigation & Logo --- */
+        /* --- Navigation --- */
         nav {
             position: fixed;
             top: 0;
             width: 100%;
             padding: 1.2rem 0;
-            background: rgba(249, 248, 246, 0.9);
+            background: var(--nav-bg);
             backdrop-filter: blur(10px);
             z-index: 1000;
             border-bottom: 1px solid transparent;
@@ -129,7 +156,6 @@
             gap: 0.8rem;
         }
 
-        /* Orange Logo Mark */
         .logo-mark {
             width: 14px;
             height: 14px;
@@ -168,6 +194,32 @@
             color: var(--accent);
         }
 
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent);
+            background: var(--border);
+        }
+
         .mobile-menu-btn {
             display: none;
             font-size: 1.5rem;
@@ -176,7 +228,7 @@
         }
 
         /* ========================================= */
-        /* --- HERO SECTION (PERFECT GRID) --- */
+        /* --- HERO SECTION --- */
         /* ========================================= */
         #hero {
             min-height: 90vh;
@@ -197,6 +249,7 @@
             z-index: -1;
             mask-image: radial-gradient(circle at center, black, transparent 70%);
             -webkit-mask-image: radial-gradient(circle at center, black, transparent 70%);
+            transition: background-image 0.4s ease;
         }
 
         .hero-content {
@@ -207,7 +260,6 @@
             width: 100%;
         }
 
-        /* LEFT SIDE: INFO */
         .hero-text {
             text-align: left; 
         }
@@ -221,7 +273,7 @@
         .hero-text h2 {
             font-size: 1rem;
             font-weight: 600;
-            color: var(--accent); /* Orange subtitle */
+            color: var(--accent); 
             margin-bottom: 1.5rem;
             font-family: var(--font-body);
             text-transform: uppercase;
@@ -249,10 +301,9 @@
             transition: var(--transition);
         }
 
-        /* Orange Primary Button */
         .btn-primary {
             background-color: var(--accent);
-            color: var(--surface-color);
+            color: #FFFFFF; 
             border: 2px solid var(--accent);
             box-shadow: 0 4px 15px rgba(230, 81, 0, 0.3);
         }
@@ -264,7 +315,6 @@
             box-shadow: 0 6px 20px rgba(230, 81, 0, 0.4);
         }
 
-        /* Orange Outline Secondary Button */
         .btn-secondary {
             background-color: transparent;
             color: var(--text-primary);
@@ -277,7 +327,6 @@
             transform: translateY(-3px);
         }
 
-        /* RIGHT SIDE: IMAGE (NO WHITE SPACE) */
         .hero-image {
             display: flex;
             justify-content: center; 
@@ -296,11 +345,11 @@
 
         .hero-image img:hover {
             transform: translateY(-5px);
-            border-color: var(--accent); /* Orange border on hover */
+            border-color: var(--accent); 
         }
 
         /* ========================================= */
-        /* --- FLOATING SOCIAL MEDIA BAR --- */
+        /* --- FLOATING SOCIAL BAR --- */
         /* ========================================= */
         .floating-socials {
             position: fixed;
@@ -317,7 +366,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            background: var(--surface-color);
+            background: var(--card-bg);
             padding: 12px 8px;
             border-radius: 30px;
             box-shadow: var(--shadow-hover);
@@ -346,8 +395,8 @@
         }
 
         .social-icon:hover {
-            background: var(--accent); /* Orange hover */
-            color: var(--surface-color);
+            background: var(--accent); 
+            color: #FFFFFF;
             transform: scale(1.1);
         }
 
@@ -356,8 +405,8 @@
             right: 100%;
             top: 50%;
             transform: translateY(-50%);
-            background: var(--accent); /* Orange toggle */
-            color: var(--surface-color);
+            background: var(--accent); 
+            color: #FFFFFF;
             width: 26px;
             height: 50px;
             display: flex;
@@ -378,7 +427,7 @@
         }
 
         /* ========================================= */
-        /* --- WISDOM & REFLECTIONS --- */
+        /* --- WISDOM SECTION --- */
         /* ========================================= */
         .wisdom-section {
             padding: 6rem 0;
@@ -412,18 +461,18 @@
         }
 
         .quote-card {
-            background: var(--bg-color);
+            background: var(--quote-card-bg);
             padding: 2.5rem;
             border-radius: 16px;
             border: 1px solid var(--border);
             position: relative;
             transition: var(--transition);
-            box-shadow: inset 0 0 0 4px var(--bg-color), inset 0 0 0 5px var(--border);
+            box-shadow: inset 0 0 0 4px var(--quote-card-bg), inset 0 0 0 5px var(--border);
         }
 
         .quote-card:hover {
             transform: translateY(-5px);
-            box-shadow: inset 0 0 0 4px var(--bg-color), inset 0 0 0 5px var(--accent), var(--shadow-hover);
+            box-shadow: inset 0 0 0 4px var(--quote-card-bg), inset 0 0 0 5px var(--accent), var(--shadow-hover);
         }
 
         .quote-card::before {
@@ -481,11 +530,12 @@
 
         .interests-list span {
             padding: 0.5rem 1rem;
-            background-color: var(--surface-color);
+            background-color: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 50px;
             font-size: 0.85rem;
             font-weight: 500;
+            color: var(--text-primary);
             transition: var(--transition);
         }
 
@@ -503,7 +553,7 @@
         }
 
         .tech-card {
-            background: var(--surface-color);
+            background: var(--card-bg);
             padding: 2rem;
             border-radius: 12px;
             box-shadow: var(--shadow);
@@ -521,7 +571,6 @@
             margin-bottom: 1rem;
             padding-bottom: 0.5rem;
             border-bottom: 1px solid var(--border);
-            color: var(--text-primary);
         }
 
         .tech-card h4 {
@@ -549,7 +598,6 @@
         .project-category-title {
             font-size: 1.3rem;
             margin: 2.5rem 0 1.5rem 0;
-            color: var(--text-primary);
             border-bottom: 1px solid var(--border);
             padding-bottom: 0.5rem;
         }
@@ -565,7 +613,7 @@
         }
 
         .project-card {
-            background: var(--surface-color);
+            background: var(--card-bg);
             border-radius: 12px;
             padding: 2rem;
             box-shadow: var(--shadow);
@@ -612,7 +660,8 @@
         .status-badge {
             display: inline-block;
             padding: 0.3rem 0.7rem;
-            background-color: #f0f0f0;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
             border-radius: 4px;
             font-size: 0.7rem;
             font-weight: 600;
@@ -622,7 +671,7 @@
 
         .status-badge.dev {
             background-color: var(--accent);
-            color: var(--surface-color);
+            color: #FFFFFF;
         }
 
         /* --- Sources Section --- */
@@ -633,7 +682,7 @@
         }
 
         .source-box {
-            background: var(--surface-color);
+            background: var(--card-bg);
             padding: 1.5rem;
             border-radius: 12px;
             border: 1px solid var(--border);
@@ -702,15 +751,15 @@
 
         .social-btn-static:hover {
             background: var(--accent);
-            color: var(--surface-color);
+            color: #FFFFFF;
             border-color: var(--accent);
             transform: translateY(-2px);
         }
 
         /* --- Footer --- */
         footer {
-            background-color: var(--text-primary); /* Deep Black Footer */
-            color: var(--surface-color);
+            background-color: #050505; 
+            color: #F9F8F6;
             text-align: center;
             padding: 1.5rem 0;
             font-size: 0.85rem;
@@ -719,198 +768,56 @@
         }
 
         footer span {
-            color: var(--accent); /* Orange accent in footer */
-        }
-
-        /* --- Calm Animations --- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
+            color: var(--accent); 
         }
 
         /* ========================================= */
-        /* --- EXTREME RESPONSIVENESS (ALL SCREENS) --- */
+        /* --- EXTREME RESPONSIVENESS --- */
         /* ========================================= */
-        
-        /* Tablets & Small Laptops */
         @media (max-width: 992px) {
-            .hero-text h1 {
-                font-size: 3.5rem;
-            }
-            .container {
-                padding: 0 1.5rem;
-            }
+            .hero-text h1 { font-size: 3.5rem; }
+            .container { padding: 0 1.5rem; }
         }
 
-        /* Mobile Phones (Landscape & Portrait) */
         @media (max-width: 850px) {
-            .hero-content {
-                grid-template-columns: 1fr; 
-                text-align: center;
-                gap: 2.5rem;
-                padding-top: 2rem;
-            }
-
-            .hero-text {
-                text-align: center;
-                order: 2; /* Text below image on mobile */
-            }
-            
-            .hero-image {
-                order: 1; /* Image above text on mobile */
-                max-width: 90%;
-                margin: 0 auto;
-            }
-
-            .hero-text h1 {
-                font-size: 3rem;
-            }
-
-            .hero-text h2 {
-                font-size: 0.9rem;
-            }
-
-            .btn-group {
-                justify-content: center;
-                flex-direction: column;
-                width: 100%;
-                max-width: 300px;
-                margin: 0 auto;
-            }
-
-            .btn {
-                width: 100%;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .section-title::after {
-                left: 50%;
-                transform: translateX(-50%);
-            }
-
-            .section-title {
-                display: block;
-                text-align: center;
-                font-size: 2rem;
-            }
-
-            .interests-list {
-                justify-content: center;
-            }
-
-            /* Floating Socials Mobile Adaptation */
-            .floating-socials {
-                top: auto;
-                bottom: 20px;
-                right: 20px;
-                transform: none;
-            }
-            
-            .floating-socials.hidden-socials {
-                transform: translateX(100%);
-            }
-            
-            .social-toggle {
-                right: 100%;
-                top: 50%;
-                transform: translateY(-50%);
-                border-radius: 8px 0 0 8px;
-            }
-            
-            .quote-card {
-                text-align: center;
-            }
-            
-            .quote-card cite {
-                text-align: center;
-            }
-
-            .tech-card, .project-card, .source-box {
-                text-align: center;
-            }
-
-            .tech-card ul li {
-                justify-content: center;
-            }
-
-            .status-badge {
-                align-self: center;
-            }
-
-            .project-tags {
-                justify-content: center;
-            }
+            .hero-content { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; padding-top: 2rem; }
+            .hero-text { text-align: center; order: 2; }
+            .hero-image { order: 1; max-width: 90%; margin: 0 auto; }
+            .hero-text h1 { font-size: 3rem; }
+            .hero-text h2 { font-size: 0.9rem; }
+            .btn-group { justify-content: center; flex-direction: column; width: 100%; max-width: 300px; margin: 0 auto; }
+            .btn { width: 100%; }
+            .about-grid { grid-template-columns: 1fr; text-align: center; }
+            .section-title::after { left: 50%; transform: translateX(-50%); }
+            .section-title { display: block; text-align: center; font-size: 2rem; }
+            .interests-list { justify-content: center; }
+            .floating-socials { top: auto; bottom: 20px; right: 20px; transform: none; }
+            .floating-socials.hidden-socials { transform: translateX(100%); }
+            .social-toggle { right: 100%; top: 50%; transform: translateY(-50%); border-radius: 8px 0 0 8px; }
+            .quote-card { text-align: center; }
+            .quote-card cite { text-align: center; }
+            .tech-card, .project-card, .source-box { text-align: center; }
+            .tech-card ul li { justify-content: center; }
+            .status-badge { align-self: center; }
+            .project-tags { justify-content: center; }
         }
 
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: var(--bg-color);
-                flex-direction: column;
-                padding: 1.5rem;
-                text-align: center;
-                border-bottom: 1px solid var(--border);
-                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            section {
-                padding: 4rem 0;
-            }
-            
-            .social-links-static {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .social-btn-static {
-                width: 100%;
-                max-width: 280px;
-                justify-content: center;
-            }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg-color); flex-direction: column; padding: 1.5rem; text-align: center; border-bottom: 1px solid var(--border); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            section { padding: 4rem 0; }
+            .social-links-static { flex-direction: column; align-items: center; }
+            .social-btn-static { width: 100%; max-width: 280px; justify-content: center; }
         }
 
-        /* Small Mobile Phones (e.g., iPhone SE) */
         @media (max-width: 480px) {
-            .hero-text h1 {
-                font-size: 2.5rem;
-            }
-            .hero-text p {
-                font-size: 0.95rem;
-            }
-            .container {
-                padding: 0 1rem;
-            }
-            .section-title {
-                font-size: 1.8rem;
-            }
-            .quote-card {
-                padding: 1.5rem;
-            }
-            .project-card, .tech-card {
-                padding: 1.5rem;
-            }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-text p { font-size: 0.95rem; }
+            .container { padding: 0 1rem; }
+            .section-title { font-size: 1.8rem; }
+            .quote-card { padding: 1.5rem; }
+            .project-card, .tech-card { padding: 1.5rem; }
         }
     </style>
 </head>
@@ -952,8 +859,14 @@
                 <a href="#projects" onclick="closeMenu()">Projects</a>
                 <a href="#contact" onclick="closeMenu()">Contact</a>
             </div>
-            <div class="mobile-menu-btn" onclick="toggleMenu()">
-                <i class="fas fa-bars"></i>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+                <div class="mobile-menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
             </div>
         </div>
     </nav>
@@ -963,8 +876,7 @@
         <div class="bg-grid"></div>
         <div class="container hero-content">
             
-            <!-- LEFT SIDE: INFO -->
-            <div class="hero-text reveal">
+            <div class="hero-text">
                 <h1>Asad Jevan</h1>
                 <h2>AI Student | Developer | Founder | Debater</h2>
                 <p>Building technology, exploring AI, software, digital media, and ideas shaping the future. I specialize in Artificial Intelligence, Technology, Digital Innovation, and Creative Projects, while exploring the deeper connections between tech, ethics, and human progress.</p>
@@ -974,9 +886,8 @@
                 </div>
             </div>
 
-            <!-- RIGHT SIDE: IMAGE -->
-            <div class="hero-image reveal">
-                <!-- Smart Fallback: Tries a.png first, then a.jpg, then a placeholder -->
+            <div class="hero-image">
+                <!-- SMART FALLBACK: Tries a.png, then a.jpg, then a placeholder -->
                 <img src="a.png" 
                      onerror="if (this.src.indexOf('a.png') > -1) { this.src = 'a.jpg'; } else { this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop'; }" 
                      alt="Asad Jevan Portrait">
@@ -987,7 +898,7 @@
 
     <!-- WISDOM & REFLECTIONS SECTION -->
     <section id="wisdom" class="wisdom-section">
-        <div class="container reveal">
+        <div class="container">
             <div class="wisdom-header">
                 <h2 class="section-title" style="display: inline-block; text-align: center;">Wisdom & Reflections</h2>
                 <p>Words of profound wisdom from Prophet Muhammad (ﷺ) that inspire character, peace, and a balanced perspective on life and technology.</p>
@@ -1014,7 +925,7 @@
 
     <!-- About Section -->
     <section id="about">
-        <div class="container reveal">
+        <div class="container">
             <h2 class="section-title">About Me</h2>
             <div class="about-grid">
                 <div class="about-text">
@@ -1046,7 +957,7 @@
 
     <!-- Technology Interests -->
     <section id="tech" style="background-color: var(--surface-color);">
-        <div class="container reveal">
+        <div class="container">
             <h2 class="section-title">Technology & Knowledge Interests</h2>
             
             <div class="tech-grid">
@@ -1126,7 +1037,7 @@
 
     <!-- Projects Section -->
     <section id="projects">
-        <div class="container reveal">
+        <div class="container">
             <h2 class="section-title">Projects</h2>
             
             <!-- Completed / Real Projects -->
@@ -1211,7 +1122,7 @@
 
     <!-- Daily Sources Section -->
     <section id="sources" style="background-color: var(--surface-color);">
-        <div class="container reveal">
+        <div class="container">
             <h2 class="section-title">Daily Tech Sources</h2>
             <p style="color: var(--text-secondary); margin-bottom: 2rem;">Sources I follow to stay updated on technology, research, and global affairs.</p>
             
@@ -1249,7 +1160,7 @@
 
     <!-- Contact Section -->
     <section id="contact" class="contact-section">
-        <div class="container reveal">
+        <div class="container">
             <h2>Let's Connect</h2>
             <p>Whether you want to discuss AI, technology, philosophy, or collaborate on a project, feel free to reach out.</p>
             
@@ -1290,7 +1201,32 @@
 
     <!-- JavaScript -->
     <script>
-        // Toggle Floating Social Bar
+        // ==========================================
+        // THEME TOGGLE LOGIC (Default is Light)
+        // ==========================================
+        const themeIcon = document.getElementById('theme-icon');
+
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // ==========================================
+        // FLOATING SOCIALS TOGGLE
+        // ==========================================
         function toggleSocials() {
             const socials = document.getElementById('floatingSocials');
             const icon = document.getElementById('toggleIcon');
@@ -1306,7 +1242,9 @@
             }
         }
 
-        // Mobile Menu Toggle
+        // ==========================================
+        // MOBILE MENU TOGGLE
+        // ==========================================
         function toggleMenu() {
             const navLinks = document.getElementById('navLinks');
             navLinks.classList.toggle('active');
@@ -1319,7 +1257,9 @@
             }
         }
 
-        // Navbar Scroll Effect
+        // ==========================================
+        // NAVBAR SCROLL EFFECT
+        // ==========================================
         window.addEventListener('scroll', () => {
             const navbar = document.getElementById('navbar');
             if (window.scrollY > 50) {
@@ -1327,29 +1267,6 @@
             } else {
                 navbar.classList.remove('scrolled');
             }
-        });
-
-        // Calm Scroll Reveal Animation
-        const revealElements = document.querySelectorAll('.reveal');
-
-        const revealOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        };
-
-        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) {
-                    return;
-                } else {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, revealOptions);
-
-        revealElements.forEach(el => {
-            revealOnScroll.observe(el);
         });
     </script>
 </body>
