@@ -15,19 +15,20 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* --- CSS Variables --- */
+        /* --- NEW COLOR SCHEME VARIABLES --- */
         :root {
-            --bg-color: #F9F8F6; /* Cream */
-            --surface-color: #FFFFFF; /* White */
-            --text-primary: #111111; /* Almost Black */
+            --bg-color: #F9F8F6; /* Premium Cream */
+            --surface-color: #FFFFFF; /* Pure White */
+            --text-primary: #111111; /* Deep Black */
             --text-secondary: #555555; /* Dark Gray */
-            --accent: #000000; /* Black */
+            --accent: #E65100; /* Vibrant Premium Orange */
+            --accent-hover: #BF360C; /* Darker Orange for Hover */
             --border: #E5E5E5;
             --font-heading: 'Space Grotesk', sans-serif;
             --font-body: 'Inter', sans-serif;
             --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
             --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-            --shadow-hover: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px -10px rgba(230, 81, 0, 0.15); /* Orange-tinted shadow */
         }
 
         /* --- Global Styles --- */
@@ -70,6 +71,7 @@
             max-width: 1150px;
             margin: 0 auto;
             padding: 0 2rem;
+            width: 100%;
         }
 
         section {
@@ -78,21 +80,23 @@
         }
 
         .section-title {
-            font-size: 2rem;
+            font-size: 2.2rem;
             margin-bottom: 2.5rem;
             letter-spacing: -0.02em;
             position: relative;
             display: inline-block;
         }
 
+        /* Orange Accent Underline */
         .section-title::after {
             content: '';
             position: absolute;
             bottom: -8px;
             left: 0;
-            width: 30px;
-            height: 3px;
+            width: 40px;
+            height: 4px;
             background-color: var(--accent);
+            border-radius: 2px;
         }
 
         /* --- Premium Navigation & Logo --- */
@@ -110,7 +114,7 @@
 
         nav.scrolled {
             border-bottom: 1px solid var(--border);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
         }
 
         .nav-content {
@@ -125,6 +129,7 @@
             gap: 0.8rem;
         }
 
+        /* Orange Logo Mark */
         .logo-mark {
             width: 14px;
             height: 14px;
@@ -153,14 +158,14 @@
 
         .nav-links a {
             font-size: 0.85rem;
-            font-weight: 500;
+            font-weight: 600;
             color: var(--text-secondary);
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
 
         .nav-links a:hover {
-            color: var(--text-primary);
+            color: var(--accent);
         }
 
         .mobile-menu-btn {
@@ -171,13 +176,13 @@
         }
 
         /* ========================================= */
-        /* --- HERO SECTION --- */
+        /* --- HERO SECTION (PERFECT GRID) --- */
         /* ========================================= */
         #hero {
             min-height: 90vh;
             display: flex;
             align-items: center;
-            padding-top: 6rem;
+            padding-top: 8rem;
         }
 
         .bg-grid {
@@ -195,18 +200,15 @@
         }
 
         .hero-content {
-            display: flex;
-            flex-direction: row; 
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr; 
+            gap: 4rem;
             align-items: center;
             width: 100%;
-            gap: 4rem;
         }
 
         /* LEFT SIDE: INFO */
         .hero-text {
-            flex: 1;
-            max-width: 55%;
             text-align: left; 
         }
 
@@ -218,8 +220,8 @@
 
         .hero-text h2 {
             font-size: 1rem;
-            font-weight: 500;
-            color: var(--text-primary);
+            font-weight: 600;
+            color: var(--accent); /* Orange subtitle */
             margin-bottom: 1.5rem;
             font-family: var(--font-body);
             text-transform: uppercase;
@@ -229,7 +231,7 @@
         .hero-text p {
             font-size: 1.05rem;
             color: var(--text-secondary);
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
             line-height: 1.7;
         }
 
@@ -239,62 +241,62 @@
         }
 
         .btn {
-            padding: 0.8rem 1.8rem;
+            padding: 0.9rem 2rem;
             border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 500;
+            font-size: 0.95rem;
+            font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
         }
 
+        /* Orange Primary Button */
         .btn-primary {
             background-color: var(--accent);
             color: var(--surface-color);
             border: 2px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(230, 81, 0, 0.3);
         }
 
         .btn-primary:hover {
-            background-color: transparent;
-            color: var(--accent);
-            transform: translateY(-2px);
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 81, 0, 0.4);
         }
 
+        /* Orange Outline Secondary Button */
         .btn-secondary {
             background-color: transparent;
-            color: var(--accent);
-            border: 2px solid var(--accent);
+            color: var(--text-primary);
+            border: 2px solid var(--border);
         }
 
         .btn-secondary:hover {
-            background-color: var(--accent);
-            color: var(--surface-color);
-            transform: translateY(-2px);
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
         }
 
-        /* RIGHT SIDE: IMAGE (UNCROPPED) */
+        /* RIGHT SIDE: IMAGE (NO WHITE SPACE) */
         .hero-image {
-            flex: 1;
-            max-width: 45%;
             display: flex;
-            justify-content: flex-end; 
+            justify-content: center; 
+            width: 100%;
         }
 
         .hero-image img {
-            width: 100%;
-            max-width: 380px;
-            height: auto;
-            max-height: 550px; 
-            border-radius: 20px;
+            width: 100%; 
+            height: auto; 
+            border-radius: 24px;
             box-shadow: var(--shadow-hover);
             transition: var(--transition);
-            object-fit: contain; /* Prevents cropping */
-            object-position: center top; 
-            border: 1px solid var(--border);
-            background-color: #eaeaea;
+            border: 2px solid transparent;
+            display: block;
         }
 
         .hero-image img:hover {
             transform: translateY(-5px);
+            border-color: var(--accent); /* Orange border on hover */
         }
 
         /* ========================================= */
@@ -325,8 +327,8 @@
         }
 
         .social-icon {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -344,7 +346,7 @@
         }
 
         .social-icon:hover {
-            background: var(--accent);
+            background: var(--accent); /* Orange hover */
             color: var(--surface-color);
             transform: scale(1.1);
         }
@@ -354,10 +356,10 @@
             right: 100%;
             top: 50%;
             transform: translateY(-50%);
-            background: var(--accent);
+            background: var(--accent); /* Orange toggle */
             color: var(--surface-color);
-            width: 24px;
-            height: 48px;
+            width: 26px;
+            height: 50px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -368,7 +370,7 @@
         }
 
         .social-toggle:hover {
-            background: #333;
+            background: var(--accent-hover);
         }
 
         .floating-socials.hidden-socials {
@@ -376,7 +378,7 @@
         }
 
         /* ========================================= */
-        /* --- WISDOM & REFLECTIONS (ISLAMIC ACCORD) --- */
+        /* --- WISDOM & REFLECTIONS --- */
         /* ========================================= */
         .wisdom-section {
             padding: 6rem 0;
@@ -391,7 +393,7 @@
         }
 
         .wisdom-header h2 {
-            font-size: 2rem;
+            font-size: 2.2rem;
             margin-bottom: 1rem;
         }
 
@@ -402,7 +404,6 @@
             font-size: 1.05rem;
         }
 
-        /* Minimalist Islamic Arch/Geometric inspired grid */
         .quotes-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -417,7 +418,6 @@
             border: 1px solid var(--border);
             position: relative;
             transition: var(--transition);
-            /* Subtle inner border for an elegant, framed look */
             box-shadow: inset 0 0 0 4px var(--bg-color), inset 0 0 0 5px var(--border);
         }
 
@@ -426,7 +426,6 @@
             box-shadow: inset 0 0 0 4px var(--bg-color), inset 0 0 0 5px var(--accent), var(--shadow-hover);
         }
 
-        /* Decorative Quote Mark */
         .quote-card::before {
             content: '”';
             font-family: 'Space Grotesk', serif;
@@ -434,8 +433,8 @@
             position: absolute;
             top: -15px;
             right: 20px;
-            color: var(--border);
-            opacity: 0.5;
+            color: var(--accent);
+            opacity: 0.2;
             line-height: 1;
         }
 
@@ -454,7 +453,7 @@
             font-family: var(--font-body);
             font-size: 0.85rem;
             font-weight: 600;
-            color: var(--text-secondary);
+            color: var(--accent);
             text-transform: uppercase;
             letter-spacing: 0.1em;
             display: block;
@@ -492,6 +491,7 @@
 
         .interests-list span:hover {
             border-color: var(--accent);
+            color: var(--accent);
             transform: translateY(-2px);
         }
 
@@ -521,12 +521,13 @@
             margin-bottom: 1rem;
             padding-bottom: 0.5rem;
             border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
         }
 
         .tech-card h4 {
             font-size: 0.95rem;
             margin: 1rem 0 0.5rem 0;
-            color: var(--text-primary);
+            color: var(--accent);
         }
 
         .tech-card ul li {
@@ -605,6 +606,7 @@
             padding: 0.2rem 0.6rem;
             border-radius: 4px;
             border: 1px solid var(--border);
+            color: var(--text-secondary);
         }
 
         .status-badge {
@@ -641,7 +643,7 @@
         .source-box h4 {
             font-size: 1rem;
             margin-bottom: 1rem;
-            color: var(--text-primary);
+            color: var(--accent);
         }
 
         .source-box ul li {
@@ -687,8 +689,9 @@
             background: var(--bg-color);
             border: 1px solid var(--border);
             border-radius: 50px;
-            font-weight: 500;
+            font-weight: 600;
             font-size: 0.9rem;
+            color: var(--text-primary);
         }
 
         .social-btn-static svg {
@@ -706,13 +709,17 @@
 
         /* --- Footer --- */
         footer {
-            background-color: var(--accent);
+            background-color: var(--text-primary); /* Deep Black Footer */
             color: var(--surface-color);
             text-align: center;
             padding: 1.5rem 0;
             font-size: 0.85rem;
             font-family: var(--font-heading);
             letter-spacing: 0.05em;
+        }
+
+        footer span {
+            color: var(--accent); /* Orange accent in footer */
         }
 
         /* --- Calm Animations --- */
@@ -728,31 +735,57 @@
         }
 
         /* ========================================= */
-        /* --- MOBILE & TABLET RESPONSIVE ONLY --- */
+        /* --- EXTREME RESPONSIVENESS (ALL SCREENS) --- */
         /* ========================================= */
+        
+        /* Tablets & Small Laptops */
+        @media (max-width: 992px) {
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        /* Mobile Phones (Landscape & Portrait) */
         @media (max-width: 850px) {
             .hero-content {
-                flex-direction: column-reverse;
+                grid-template-columns: 1fr; 
                 text-align: center;
-                gap: 2rem;
+                gap: 2.5rem;
+                padding-top: 2rem;
             }
 
             .hero-text {
-                max-width: 100%;
                 text-align: center;
+                order: 2; /* Text below image on mobile */
             }
-
+            
             .hero-image {
-                max-width: 100%;
-                justify-content: center;
+                order: 1; /* Image above text on mobile */
+                max-width: 90%;
+                margin: 0 auto;
             }
 
             .hero-text h1 {
                 font-size: 3rem;
             }
 
+            .hero-text h2 {
+                font-size: 0.9rem;
+            }
+
             .btn-group {
                 justify-content: center;
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .btn {
+                width: 100%;
             }
 
             .about-grid {
@@ -768,13 +801,14 @@
             .section-title {
                 display: block;
                 text-align: center;
+                font-size: 2rem;
             }
 
             .interests-list {
                 justify-content: center;
             }
 
-            /* Mobile Floating Socials Adjustment */
+            /* Floating Socials Mobile Adaptation */
             .floating-socials {
                 top: auto;
                 bottom: 20px;
@@ -799,6 +833,22 @@
             
             .quote-card cite {
                 text-align: center;
+            }
+
+            .tech-card, .project-card, .source-box {
+                text-align: center;
+            }
+
+            .tech-card ul li {
+                justify-content: center;
+            }
+
+            .status-badge {
+                align-self: center;
+            }
+
+            .project-tags {
+                justify-content: center;
             }
         }
 
@@ -828,15 +878,6 @@
             section {
                 padding: 4rem 0;
             }
-
-            .btn-group {
-                flex-direction: column;
-                width: 100%;
-            }
-
-            .btn {
-                width: 100%;
-            }
             
             .social-links-static {
                 flex-direction: column;
@@ -847,6 +888,28 @@
                 width: 100%;
                 max-width: 280px;
                 justify-content: center;
+            }
+        }
+
+        /* Small Mobile Phones (e.g., iPhone SE) */
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .hero-text p {
+                font-size: 0.95rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .quote-card {
+                padding: 1.5rem;
+            }
+            .project-card, .tech-card {
+                padding: 1.5rem;
             }
         }
     </style>
@@ -913,15 +976,16 @@
 
             <!-- RIGHT SIDE: IMAGE -->
             <div class="hero-image reveal">
+                <!-- Smart Fallback: Tries a.png first, then a.jpg, then a placeholder -->
                 <img src="a.png" 
-                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop';" 
+                     onerror="if (this.src.indexOf('a.png') > -1) { this.src = 'a.jpg'; } else { this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop'; }" 
                      alt="Asad Jevan Portrait">
             </div>
 
         </div>
     </section>
 
-    <!-- WISDOM & REFLECTIONS SECTION (Islamic Accord) -->
+    <!-- WISDOM & REFLECTIONS SECTION -->
     <section id="wisdom" class="wisdom-section">
         <div class="container reveal">
             <div class="wisdom-header">
@@ -1220,7 +1284,7 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>Asad Jevan &copy; 2024. All rights reserved.</p>
+            <p>Asad Jevan <span>&copy; 2024</span>. All rights reserved.</p>
         </div>
     </footer>
 
