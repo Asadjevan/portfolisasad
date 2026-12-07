@@ -67,19 +67,19 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 0 2rem;
         }
 
         section {
-            padding: 8rem 0;
+            padding: 6rem 0;
             position: relative;
         }
 
         .section-title {
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
             letter-spacing: -0.02em;
             position: relative;
             display: inline-block;
@@ -88,9 +88,9 @@
         .section-title::after {
             content: '';
             position: absolute;
-            bottom: -10px;
+            bottom: -8px;
             left: 0;
-            width: 40px;
+            width: 30px;
             height: 3px;
             background-color: var(--accent);
         }
@@ -100,16 +100,15 @@
             position: fixed;
             top: 0;
             width: 100%;
-            padding: 1.2rem 0;
-            background: rgba(249, 248, 246, 0.85);
-            backdrop-filter: blur(12px);
+            padding: 1rem 0;
+            background: rgba(249, 248, 246, 0.9);
+            backdrop-filter: blur(10px);
             z-index: 1000;
             border-bottom: 1px solid transparent;
             transition: var(--transition);
         }
 
         nav.scrolled {
-            padding: 1rem 0;
             border-bottom: 1px solid var(--border);
             box-shadow: 0 5px 20px rgba(0,0,0,0.02);
         }
@@ -123,50 +122,34 @@
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 0.8rem;
+            gap: 0.6rem;
         }
 
         .logo-svg {
-            width: 32px;
-            height: 32px;
+            width: 28px;
+            height: 28px;
         }
 
         .logo-text {
             font-family: var(--font-heading);
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 700;
             letter-spacing: -0.05em;
         }
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: 1.5rem;
         }
 
         .nav-links a {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 500;
             color: var(--text-secondary);
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--accent);
-            transition: var(--transition);
         }
 
         .nav-links a:hover {
             color: var(--text-primary);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
         }
 
         .mobile-menu-btn {
@@ -176,16 +159,15 @@
             color: var(--text-primary);
         }
 
-        /* --- Hero Section --- */
+        /* --- HERO SECTION (DESKTOP PC LAYOUT) --- */
         #hero {
-            min-height: 100vh;
+            min-height: 90vh;
             display: flex;
             align-items: center;
-            padding-top: 8rem;
-            overflow: hidden;
+            padding-top: 6rem;
         }
 
-        /* Calm subtle tech background */
+        /* Subtle background */
         .bg-grid {
             position: absolute;
             top: 0;
@@ -193,41 +175,48 @@
             width: 100%;
             height: 100%;
             background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
-            background-size: 60px 60px;
-            opacity: 0.4;
+            background-size: 50px 50px;
+            opacity: 0.3;
             z-index: -1;
-            mask-image: radial-gradient(circle at center, black, transparent 80%);
-            -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
+            mask-image: radial-gradient(circle at center, black, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle at center, black, transparent 70%);
         }
 
+        /* Desktop Grid: Exact 50/50 Split */
         .hero-content {
             display: grid;
-            grid-template-columns: 1.2fr 0.8fr; /* Info on left, image on right */
-            gap: 5rem;
+            grid-template-columns: 1fr 1fr; /* Left half and Right half */
+            gap: 4rem;
             align-items: center;
+            width: 100%;
+        }
+
+        /* LEFT SIDE: INFO */
+        .hero-text {
+            text-align: left; 
         }
 
         .hero-text h1 {
-            font-size: 4.5rem;
+            font-size: 4rem;
             letter-spacing: -0.03em;
-            margin-bottom: 1rem;
+            margin-bottom: 0.5rem;
         }
 
         .hero-text h2 {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 500;
             color: var(--text-primary);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.2rem;
             font-family: var(--font-body);
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
 
         .hero-text p {
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             color: var(--text-secondary);
-            margin-bottom: 2.5rem;
-            max-width: 95%;
+            margin-bottom: 2rem;
+            max-width: 90%;
         }
 
         .btn-group {
@@ -236,15 +225,12 @@
         }
 
         .btn {
-            padding: 1rem 2rem;
+            padding: 0.8rem 1.8rem;
             border-radius: 50px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 500;
             cursor: pointer;
             transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
         }
 
         .btn-primary {
@@ -256,8 +242,7 @@
         .btn-primary:hover {
             background-color: transparent;
             color: var(--accent);
-            transform: translateY(-3px);
-            box-shadow: var(--shadow);
+            transform: translateY(-2px);
         }
 
         .btn-secondary {
@@ -269,22 +254,21 @@
         .btn-secondary:hover {
             background-color: var(--accent);
             color: var(--surface-color);
-            transform: translateY(-3px);
-            box-shadow: var(--shadow);
+            transform: translateY(-2px);
         }
 
+        /* RIGHT SIDE: IMAGE */
         .hero-image {
-            position: relative;
             display: flex;
-            justify-content: flex-end; /* Pushes image to the right */
+            justify-content: flex-end; /* Forces image strictly to the right edge */
+            width: 100%;
         }
 
-        /* Premium Image Styling */
         .hero-image img {
             width: 100%;
-            max-width: 400px;
+            max-width: 380px; /* Controls image size on PC */
             height: auto;
-            border-radius: 24px;
+            border-radius: 20px;
             box-shadow: var(--shadow-hover);
             transition: var(--transition);
             object-fit: cover;
@@ -294,12 +278,12 @@
         }
 
         .hero-image img:hover {
-            transform: translateY(-8px) scale(1.02);
+            transform: translateY(-5px);
         }
 
         /* --- Quote Section --- */
         .quote-section {
-            padding: 4rem 0;
+            padding: 3.5rem 0;
             background-color: var(--surface-color);
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
@@ -307,30 +291,22 @@
         }
 
         .quote-content {
-            max-width: 800px;
+            max-width: 700px;
             margin: 0 auto;
-            position: relative;
-        }
-
-        .quote-content i {
-            font-size: 2rem;
-            color: var(--text-secondary);
-            opacity: 0.3;
-            margin-bottom: 1rem;
         }
 
         .quote-content blockquote {
             font-family: var(--font-heading);
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 500;
-            line-height: 1.4;
+            line-height: 1.5;
             margin-bottom: 1rem;
             color: var(--text-primary);
         }
 
         .quote-content cite {
             font-family: var(--font-body);
-            font-size: 1rem;
+            font-size: 0.9rem;
             font-weight: 500;
             font-style: normal;
             color: var(--text-secondary);
@@ -342,27 +318,27 @@
         .about-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 4rem;
+            gap: 3rem;
         }
 
         .about-text p {
-            font-size: 1.1rem;
+            font-size: 1rem;
             color: var(--text-secondary);
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
         .interests-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.8rem;
+            gap: 0.6rem;
         }
 
         .interests-list span {
-            padding: 0.6rem 1.2rem;
+            padding: 0.5rem 1rem;
             background-color: var(--surface-color);
             border: 1px solid var(--border);
             border-radius: 50px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
             transition: var(--transition);
         }
@@ -375,28 +351,28 @@
         /* --- Skills Section --- */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
         }
 
         .skill-card {
             background: var(--surface-color);
-            padding: 2.5rem;
-            border-radius: 16px;
+            padding: 2rem;
+            border-radius: 12px;
             box-shadow: var(--shadow);
             transition: var(--transition);
             border: 1px solid transparent;
         }
 
         .skill-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             box-shadow: var(--shadow-hover);
             border-color: var(--border);
         }
 
         .skill-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
             padding-bottom: 0.5rem;
             border-bottom: 1px solid var(--border);
         }
@@ -404,12 +380,12 @@
         .skill-card ul {
             display: flex;
             flex-direction: column;
-            gap: 0.8rem;
+            gap: 0.6rem;
         }
 
         .skill-card li {
             color: var(--text-secondary);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -419,70 +395,35 @@
             content: '→';
             color: var(--accent);
             font-weight: bold;
+            font-size: 0.8rem;
         }
 
         /* --- Projects Section --- */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
         }
 
         .project-card {
             background: var(--surface-color);
-            border-radius: 16px;
-            overflow: hidden;
+            border-radius: 12px;
+            padding: 2rem;
             box-shadow: var(--shadow);
             transition: var(--transition);
+            border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            border: 1px solid var(--border);
         }
 
         .project-card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-5px);
             box-shadow: var(--shadow-hover);
-        }
-
-        .project-img-placeholder {
-            height: 220px;
-            background: linear-gradient(135deg, #e6e6e6, #f9f9f9);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            font-family: var(--font-heading);
-            font-size: 1.2rem;
-            border-bottom: 1px solid var(--border);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-img-placeholder::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
-            transform: rotate(45deg);
-            transition: var(--transition);
-        }
-
-        .project-card:hover .project-img-placeholder::after {
-            left: 100%;
-        }
-
-        .project-content {
-            padding: 2rem;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
+            border-color: var(--accent);
         }
 
         .project-category {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             font-weight: 600;
@@ -491,23 +432,23 @@
         }
 
         .project-content h3 {
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
         }
 
         .project-content p {
             color: var(--text-secondary);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             margin-bottom: 1.5rem;
             flex-grow: 1;
         }
 
         .status-badge {
             display: inline-block;
-            padding: 0.4rem 0.8rem;
+            padding: 0.3rem 0.7rem;
             background-color: #f0f0f0;
             border-radius: 4px;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: 600;
             text-transform: uppercase;
             align-self: flex-start;
@@ -521,71 +462,48 @@
         /* --- Experience Section --- */
         .experience-card {
             background: var(--surface-color);
-            padding: 3rem;
-            border-radius: 16px;
+            padding: 2.5rem;
+            border-radius: 12px;
             box-shadow: var(--shadow);
             border-left: 4px solid var(--accent);
         }
 
         .experience-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
         }
 
         .experience-card .role {
             font-weight: 500;
             color: var(--text-secondary);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             display: block;
-            font-size: 1.1rem;
+            font-size: 1rem;
         }
 
         .experience-card p {
             color: var(--text-secondary);
-            font-size: 1.05rem;
-        }
-
-        /* --- Research Section --- */
-        .research-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .research-item {
-            padding: 1.5rem;
-            background: var(--surface-color);
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            font-weight: 500;
-            transition: var(--transition);
-            border: 1px solid var(--border);
-        }
-
-        .research-item:hover {
-            border-color: var(--accent);
-            transform: translateY(-3px);
+            font-size: 1rem;
         }
 
         /* --- Contact Section --- */
         .contact-section {
             text-align: center;
-            padding: 8rem 0;
+            padding: 6rem 0;
             background-color: var(--surface-color);
             border-top: 1px solid var(--border);
         }
 
         .contact-section h2 {
-            font-size: 3rem;
+            font-size: 2.5rem;
             margin-bottom: 1rem;
         }
 
         .contact-section p {
             color: var(--text-secondary);
-            font-size: 1.1rem;
-            margin-bottom: 3rem;
-            max-width: 600px;
+            font-size: 1rem;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
             margin-left: auto;
             margin-right: auto;
         }
@@ -594,20 +512,19 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 2rem;
+            gap: 0.8rem;
         }
 
         .social-btn {
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            padding: 1rem 1.5rem;
+            padding: 0.8rem 1.2rem;
             background: var(--bg-color);
             border: 1px solid var(--border);
             border-radius: 50px;
             font-weight: 500;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
 
         .social-btn:hover {
@@ -617,31 +534,21 @@
             transform: translateY(-2px);
         }
 
-        .social-btn i {
-            font-size: 1.2rem;
-        }
-
         /* --- Footer --- */
         footer {
             background-color: var(--accent);
             color: var(--surface-color);
             text-align: center;
-            padding: 2rem 0;
-            font-size: 0.9rem;
+            padding: 1.5rem 0;
+            font-size: 0.85rem;
             font-family: var(--font-heading);
         }
 
-        footer .footer-logo {
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            font-size: 1.2rem;
-        }
-
-        /* --- Calm Animations (Scroll Reveal) --- */
+        /* --- Calm Animations --- */
         .reveal {
             opacity: 0;
-            transform: translateY(40px);
-            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
         .reveal.active {
@@ -649,20 +556,25 @@
             transform: translateY(0);
         }
 
-        /* --- Responsive Design (Mobile & Tablet) --- */
+        /* --- MOBILE & TABLET RESPONSIVE DESIGN --- */
         @media (max-width: 992px) {
+            /* Stacks image and text on smaller screens */
             .hero-content, .about-grid {
                 grid-template-columns: 1fr;
                 text-align: center;
-                gap: 4rem;
+                gap: 2.5rem;
+            }
+
+            .hero-text {
+                text-align: center;
             }
 
             .hero-text h1 {
-                font-size: 3.5rem;
+                font-size: 3rem;
             }
 
             .hero-text p {
-                margin: 0 auto 2.5rem auto;
+                margin: 0 auto 2rem auto;
             }
 
             .btn-group {
@@ -683,17 +595,13 @@
                 justify-content: center;
             }
 
-            /* Image stacks below text on mobile */
+            /* Image centers on mobile */
             .hero-image {
                 justify-content: center;
             }
 
             .hero-image img {
-                max-width: 320px;
-            }
-            
-            .quote-content blockquote {
-                font-size: 1.3rem;
+                max-width: 300px;
             }
         }
 
@@ -706,7 +614,7 @@
                 width: 100%;
                 background: var(--bg-color);
                 flex-direction: column;
-                padding: 2rem;
+                padding: 1.5rem;
                 text-align: center;
                 border-bottom: 1px solid var(--border);
                 box-shadow: 0 10px 20px rgba(0,0,0,0.05);
@@ -720,16 +628,8 @@
                 display: block;
             }
 
-            .hero-text h1 {
-                font-size: 2.8rem;
-            }
-            
-            .hero-text h2 {
-                font-size: 1rem;
-            }
-
             section {
-                padding: 5rem 0;
+                padding: 4rem 0;
             }
 
             .btn-group {
@@ -740,14 +640,6 @@
             .btn {
                 width: 100%;
             }
-
-            .experience-card {
-                padding: 2rem;
-            }
-            
-            .contact-section h2 {
-                font-size: 2.2rem;
-            }
             
             .social-links {
                 flex-direction: column;
@@ -756,7 +648,7 @@
             
             .social-btn {
                 width: 100%;
-                max-width: 300px;
+                max-width: 280px;
                 justify-content: center;
             }
         }
@@ -768,7 +660,6 @@
     <nav id="navbar">
         <div class="container nav-content">
             <a href="#hero" class="logo-container">
-                <!-- Custom Minimal AJ Logo -->
                 <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect width="100" height="100" rx="20" fill="#111111"/>
                     <path d="M30 75L45 25H55L70 75H58L55 63H45L42 75H30ZM48 53H52L50 43L48 53Z" fill="#F9F8F6"/>
@@ -780,7 +671,6 @@
                 <a href="#about" onclick="closeMenu()">About</a>
                 <a href="#skills" onclick="closeMenu()">Skills</a>
                 <a href="#projects" onclick="closeMenu()">Projects</a>
-                <a href="#experience" onclick="closeMenu()">Experience</a>
                 <a href="#contact" onclick="closeMenu()">Contact</a>
             </div>
             <div class="mobile-menu-btn" onclick="toggleMenu()">
@@ -789,10 +679,12 @@
         </div>
     </nav>
 
-    <!-- Hero Section (Info Left, Image Right) -->
+    <!-- HERO SECTION -->
     <section id="hero">
         <div class="bg-grid"></div>
         <div class="container hero-content">
+            
+            <!-- LEFT SIDE: INFO -->
             <div class="hero-text reveal">
                 <h1>Asad Jevan</h1>
                 <h2>AI Student | Developer | Founder</h2>
@@ -802,20 +694,21 @@
                     <a href="#contact" class="btn btn-secondary">Contact Me</a>
                 </div>
             </div>
+
+            <!-- RIGHT SIDE: IMAGE -->
             <div class="hero-image reveal">
-                <!-- The browser looks for "a.png". If it fails, it loads the placeholder URL so it never looks blank. -->
+                <!-- Make sure a.png is in the exact same folder as this HTML file -->
                 <img src="a.png" 
                      onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop';" 
-                     alt="Asad Jevan Portrait" 
-                     id="profile-pic">
+                     alt="Asad Jevan Portrait">
             </div>
+
         </div>
     </section>
 
     <!-- Prophet's Life Lesson Quote -->
     <section class="quote-section reveal">
         <div class="container quote-content">
-            <i class="fas fa-quote-left"></i>
             <blockquote>"The best among you are those who have the best manners and character."</blockquote>
             <cite>— Prophet Muhammad (ﷺ)</cite>
         </div>
@@ -827,21 +720,16 @@
             <h2 class="section-title">About Me</h2>
             <div class="about-grid">
                 <div class="about-text">
-                    <p>I am an Artificial Intelligence student passionate about AI, machine learning, software development, and digital innovation. I explore how technology connects with society through research, creativity, storytelling, and discussion.</p>
-                    <p>My goal is to build solutions that bridge the gap between complex technological systems and human-centric experiences, driving forward digital innovation.</p>
+                    <p>I am an Artificial Intelligence student passionate about AI, machine learning, software development, and digital innovation. I explore how technology connects with society through research, creativity, and storytelling.</p>
                 </div>
                 <div>
-                    <h3 style="margin-bottom: 1.5rem; font-size: 1.2rem;">Areas of Interest</h3>
                     <div class="interests-list">
                         <span>Artificial Intelligence</span>
                         <span>Machine Learning</span>
                         <span>Software Development</span>
                         <span>Web Development</span>
                         <span>Game Development</span>
-                        <span>Technology</span>
-                        <span>Internet Culture</span>
-                        <span>Politics & Geopolitics</span>
-                        <span>Theology & Philosophy</span>
+                        <span>Philosophy & Theology</span>
                         <span>Debate & Critical Thinking</span>
                     </div>
                 </div>
@@ -861,18 +749,13 @@
                         <li>Machine Learning</li>
                         <li>Python</li>
                         <li>Data Analysis</li>
-                        <li>Google Colab</li>
-                        <li>Kaggle</li>
                     </ul>
                 </div>
                 <div class="skill-card">
                     <h3>Development</h3>
                     <ul>
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                        <li>WordPress</li>
-                        <li>WooCommerce</li>
+                        <li>HTML, CSS, JavaScript</li>
+                        <li>WordPress & WooCommerce</li>
                         <li>Web Development</li>
                     </ul>
                 </div>
@@ -882,7 +765,6 @@
                         <li>Video Editing</li>
                         <li>Content Creation</li>
                         <li>Digital Media</li>
-                        <li>Storytelling</li>
                     </ul>
                 </div>
                 <div class="skill-card">
@@ -903,43 +785,35 @@
             <h2 class="section-title">Projects</h2>
             <div class="projects-grid">
                 
-                <!-- AI Projects -->
                 <div class="project-card">
-                    <div class="project-img-placeholder">AI / ML</div>
                     <div class="project-content">
                         <span class="project-category">AI Projects</span>
                         <h3>Machine Learning Classification</h3>
-                        <p>A collection of ML projects including Decision Trees, SVM Models, and comprehensive Data Analysis exercises.</p>
+                        <p>Decision Trees, SVM Models, and comprehensive Data Analysis exercises.</p>
                     </div>
                 </div>
 
-                <!-- Web Projects -->
                 <div class="project-card">
-                    <div class="project-img-placeholder">Web / E-Commerce</div>
                     <div class="project-content">
                         <span class="project-category">Web Projects</span>
                         <h3>Savia Pakistan</h3>
-                        <p>A fully functional e-commerce fashion store project built using WordPress and WooCommerce.</p>
+                        <p>A fully functional e-commerce fashion store built using WordPress and WooCommerce.</p>
                     </div>
                 </div>
 
-                <!-- Business Projects -->
                 <div class="project-card">
-                    <div class="project-img-placeholder">Digital Solutions</div>
                     <div class="project-content">
                         <span class="project-category">Business</span>
                         <h3>Romaannexus</h3>
-                        <p>My digital solutions company focused on website development, advertising, media, and technology services.</p>
+                        <p>Digital solutions company focused on website development, advertising, and media services.</p>
                     </div>
                 </div>
 
-                <!-- Game Development Projects -->
                 <div class="project-card">
-                    <div class="project-img-placeholder">Game Dev</div>
                     <div class="project-content">
                         <span class="project-category">Game Development</span>
-                        <h3>Various Game Prototypes</h3>
-                        <p>Developing concepts including Dispatch Game, Word Map Guess Game, Shooting Game, and Nabi Game.</p>
+                        <h3>Game Prototypes</h3>
+                        <p>Developing concepts including Dispatch Game, Word Map Guess, and Nabi Game.</p>
                         <span class="status-badge dev">In Development</span>
                     </div>
                 </div>
@@ -955,23 +829,7 @@
             <div class="experience-card">
                 <h3>Founder</h3>
                 <span class="role">Romaannexus</span>
-                <p>Building a digital solutions company focused on websites, e-commerce, digital advertising, media solutions, and technology services. Leading brand development and digital strategy to deliver high-end technological solutions.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Content & Research Section -->
-    <section id="research">
-        <div class="container reveal">
-            <h2 class="section-title">Content & Research</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 3rem; font-size: 1.1rem; text-align: center; max-width: 800px; margin-left: auto; margin-right: auto;">Exploring the intersection of technology, society, and human thought.</p>
-            <div class="research-grid">
-                <div class="research-item">Technology Analysis</div>
-                <div class="research-item">AI Future</div>
-                <div class="research-item">Internet Culture</div>
-                <div class="research-item">Politics & Global Affairs</div>
-                <div class="research-item">Philosophy & Theology</div>
-                <div class="research-item">Storytelling</div>
+                <p>Building a digital solutions company focused on websites, e-commerce, digital advertising, and technology services. Leading brand development to deliver high-end technological solutions.</p>
             </div>
         </div>
     </section>
@@ -993,16 +851,13 @@
                     <i class="fab fa-youtube"></i> YouTube
                 </a>
                 <a href="https://x.com/Asadjevan" target="_blank" class="social-btn">
-                    <i class="fab fa-x-twitter"></i> X (Twitter)
+                    <i class="fab fa-x-twitter"></i> X
                 </a>
                 <a href="https://linkedin.com/in/asadjevan" target="_blank" class="social-btn">
                     <i class="fab fa-linkedin"></i> LinkedIn
                 </a>
                 <a href="mailto:contact@asadjevan.com" class="social-btn">
                     <i class="fas fa-envelope"></i> Email
-                </a>
-                <a href="https://romaannexus.com" target="_blank" class="social-btn">
-                    <i class="fas fa-globe"></i> Romaannexus
                 </a>
             </div>
         </div>
@@ -1011,8 +866,7 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <div class="footer-logo">Asad Jevan</div>
-            <p>AI, Technology & Creative Innovation &copy; 2024</p>
+            <p>Asad Jevan — AI, Technology & Creative Innovation &copy; 2024</p>
         </div>
     </footer>
 
