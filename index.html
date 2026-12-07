@@ -9,9 +9,9 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     
-    <!-- Icons -->
+    <!-- FontAwesome Icons (Includes the new X logo) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -67,7 +67,7 @@
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1150px;
             margin: 0 auto;
             padding: 0 2rem;
         }
@@ -95,12 +95,12 @@
             background-color: var(--accent);
         }
 
-        /* --- Navigation --- */
+        /* --- Premium Navigation & Logo --- */
         nav {
             position: fixed;
             top: 0;
             width: 100%;
-            padding: 1rem 0;
+            padding: 1.2rem 0;
             background: rgba(249, 248, 246, 0.9);
             backdrop-filter: blur(10px);
             z-index: 1000;
@@ -122,30 +122,41 @@
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.8rem;
         }
 
-        .logo-svg {
-            width: 28px;
-            height: 28px;
+        .logo-mark {
+            width: 14px;
+            height: 14px;
+            background-color: var(--accent);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .logo-container:hover .logo-mark {
+            transform: rotate(45deg);
+            border-radius: 0;
         }
 
         .logo-text {
             font-family: var(--font-heading);
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 700;
-            letter-spacing: -0.05em;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
         }
 
         .nav-links {
             display: flex;
-            gap: 1.5rem;
+            gap: 2rem;
         }
 
         .nav-links a {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
             color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
         .nav-links a:hover {
@@ -159,7 +170,9 @@
             color: var(--text-primary);
         }
 
-        /* --- HERO SECTION (DESKTOP PC LAYOUT) --- */
+        /* ========================================= */
+        /* --- HERO SECTION --- */
+        /* ========================================= */
         #hero {
             min-height: 90vh;
             display: flex;
@@ -167,7 +180,6 @@
             padding-top: 6rem;
         }
 
-        /* Subtle background */
         .bg-grid {
             position: absolute;
             top: 0;
@@ -182,41 +194,43 @@
             -webkit-mask-image: radial-gradient(circle at center, black, transparent 70%);
         }
 
-        /* Desktop Grid: Exact 50/50 Split */
         .hero-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr; /* Left half and Right half */
-            gap: 4rem;
+            display: flex;
+            flex-direction: row; 
+            justify-content: space-between;
             align-items: center;
             width: 100%;
+            gap: 4rem;
         }
 
         /* LEFT SIDE: INFO */
         .hero-text {
+            flex: 1;
+            max-width: 55%;
             text-align: left; 
         }
 
         .hero-text h1 {
-            font-size: 4rem;
+            font-size: 4.5rem;
             letter-spacing: -0.03em;
             margin-bottom: 0.5rem;
         }
 
         .hero-text h2 {
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 500;
             color: var(--text-primary);
-            margin-bottom: 1.2rem;
+            margin-bottom: 1.5rem;
             font-family: var(--font-body);
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.1em;
         }
 
         .hero-text p {
             font-size: 1.05rem;
             color: var(--text-secondary);
             margin-bottom: 2rem;
-            max-width: 90%;
+            line-height: 1.7;
         }
 
         .btn-group {
@@ -257,28 +271,102 @@
             transform: translateY(-2px);
         }
 
-        /* RIGHT SIDE: IMAGE */
+        /* RIGHT SIDE: IMAGE (UNCROPPED) */
         .hero-image {
+            flex: 1;
+            max-width: 45%;
             display: flex;
-            justify-content: flex-end; /* Forces image strictly to the right edge */
-            width: 100%;
+            justify-content: flex-end; 
         }
 
         .hero-image img {
             width: 100%;
-            max-width: 380px; /* Controls image size on PC */
+            max-width: 380px;
             height: auto;
+            max-height: 550px; 
             border-radius: 20px;
             box-shadow: var(--shadow-hover);
             transition: var(--transition);
-            object-fit: cover;
-            aspect-ratio: 4/5;
+            object-fit: contain; /* Prevents cropping */
+            object-position: center top; 
             border: 1px solid var(--border);
             background-color: #eaeaea;
         }
 
         .hero-image img:hover {
             transform: translateY(-5px);
+        }
+
+        /* ========================================= */
+        /* --- FLOATING SOCIAL MEDIA BAR --- */
+        /* ========================================= */
+        .floating-socials {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            z-index: 1001;
+            transition: var(--transition);
+        }
+
+        .social-icons-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--surface-color);
+            padding: 12px 8px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-hover);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            transform-origin: right center;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--bg-color);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--accent);
+            color: var(--surface-color);
+            transform: scale(1.1);
+        }
+
+        .social-toggle {
+            position: absolute;
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--accent);
+            color: var(--surface-color);
+            width: 24px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px 0 0 8px;
+            cursor: pointer;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .social-toggle:hover {
+            background: #333;
+        }
+
+        .floating-socials.hidden-socials {
+            transform: translate(100%, -50%);
         }
 
         /* --- Quote Section --- */
@@ -306,7 +394,7 @@
 
         .quote-content cite {
             font-family: var(--font-body);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
             font-style: normal;
             color: var(--text-secondary);
@@ -348,57 +436,68 @@
             transform: translateY(-2px);
         }
 
-        /* --- Skills Section --- */
-        .skills-grid {
+        /* --- Tech Interests Grid --- */
+        .tech-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.5rem;
         }
 
-        .skill-card {
+        .tech-card {
             background: var(--surface-color);
             padding: 2rem;
             border-radius: 12px;
             box-shadow: var(--shadow);
+            border: 1px solid var(--border);
             transition: var(--transition);
-            border: 1px solid transparent;
         }
 
-        .skill-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-hover);
-            border-color: var(--border);
+        .tech-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
         }
 
-        .skill-card h3 {
-            font-size: 1.1rem;
+        .tech-card h3 {
+            font-size: 1.2rem;
             margin-bottom: 1rem;
             padding-bottom: 0.5rem;
             border-bottom: 1px solid var(--border);
         }
 
-        .skill-card ul {
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
+        .tech-card h4 {
+            font-size: 0.95rem;
+            margin: 1rem 0 0.5rem 0;
+            color: var(--text-primary);
         }
 
-        .skill-card li {
-            color: var(--text-secondary);
+        .tech-card ul li {
             font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 0.5rem;
         }
 
-        .skill-card li::before {
-            content: '→';
+        .tech-card ul li::before {
+            content: '•';
             color: var(--accent);
             font-weight: bold;
-            font-size: 0.8rem;
         }
 
         /* --- Projects Section --- */
+        .project-category-title {
+            font-size: 1.3rem;
+            margin: 2.5rem 0 1.5rem 0;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .project-category-title:first-of-type {
+            margin-top: 0;
+        }
+
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -422,25 +521,31 @@
             border-color: var(--accent);
         }
 
-        .project-category {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-weight: 600;
-            color: var(--text-secondary);
+        .project-card h3 {
+            font-size: 1.2rem;
             margin-bottom: 0.5rem;
         }
 
-        .project-content h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .project-content p {
+        .project-card p {
             color: var(--text-secondary);
             font-size: 0.9rem;
             margin-bottom: 1.5rem;
             flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags span {
+            font-size: 0.75rem;
+            background: var(--bg-color);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
         }
 
         .status-badge {
@@ -459,31 +564,31 @@
             color: var(--surface-color);
         }
 
-        /* --- Experience Section --- */
-        .experience-card {
+        /* --- Sources Section --- */
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .source-box {
             background: var(--surface-color);
-            padding: 2.5rem;
+            padding: 1.5rem;
             border-radius: 12px;
+            border: 1px solid var(--border);
             box-shadow: var(--shadow);
-            border-left: 4px solid var(--accent);
         }
 
-        .experience-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .experience-card .role {
-            font-weight: 500;
-            color: var(--text-secondary);
+        .source-box h4 {
+            font-size: 1rem;
             margin-bottom: 1rem;
-            display: block;
-            font-size: 1rem;
+            color: var(--text-primary);
         }
 
-        .experience-card p {
+        .source-box ul li {
+            font-size: 0.85rem;
             color: var(--text-secondary);
-            font-size: 1rem;
+            margin-bottom: 0.5rem;
         }
 
         /* --- Contact Section --- */
@@ -508,14 +613,14 @@
             margin-right: auto;
         }
 
-        .social-links {
+        .social-links-static {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
             gap: 0.8rem;
         }
 
-        .social-btn {
+        .social-btn-static {
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -527,7 +632,7 @@
             font-size: 0.9rem;
         }
 
-        .social-btn:hover {
+        .social-btn-static:hover {
             background: var(--accent);
             color: var(--surface-color);
             border-color: var(--accent);
@@ -542,6 +647,7 @@
             padding: 1.5rem 0;
             font-size: 0.85rem;
             font-family: var(--font-heading);
+            letter-spacing: 0.05em;
         }
 
         /* --- Calm Animations --- */
@@ -556,29 +662,37 @@
             transform: translateY(0);
         }
 
-        /* --- MOBILE & TABLET RESPONSIVE DESIGN --- */
-        @media (max-width: 992px) {
-            /* Stacks image and text on smaller screens */
-            .hero-content, .about-grid {
-                grid-template-columns: 1fr;
+        /* ========================================= */
+        /* --- MOBILE & TABLET RESPONSIVE ONLY --- */
+        /* ========================================= */
+        @media (max-width: 850px) {
+            .hero-content {
+                flex-direction: column-reverse;
                 text-align: center;
-                gap: 2.5rem;
+                gap: 2rem;
             }
 
             .hero-text {
+                max-width: 100%;
                 text-align: center;
+            }
+
+            .hero-image {
+                max-width: 100%;
+                justify-content: center;
             }
 
             .hero-text h1 {
                 font-size: 3rem;
             }
 
-            .hero-text p {
-                margin: 0 auto 2rem auto;
-            }
-
             .btn-group {
                 justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
             }
 
             .section-title::after {
@@ -595,13 +709,23 @@
                 justify-content: center;
             }
 
-            /* Image centers on mobile */
-            .hero-image {
-                justify-content: center;
+            /* Mobile Floating Socials Adjustment */
+            .floating-socials {
+                top: auto;
+                bottom: 20px;
+                right: 20px;
+                transform: none;
             }
-
-            .hero-image img {
-                max-width: 300px;
+            
+            .floating-socials.hidden-socials {
+                transform: translateX(100%);
+            }
+            
+            .social-toggle {
+                right: 100%;
+                top: 50%;
+                transform: translateY(-50%);
+                border-radius: 8px 0 0 8px;
             }
         }
 
@@ -641,12 +765,12 @@
                 width: 100%;
             }
             
-            .social-links {
+            .social-links-static {
                 flex-direction: column;
                 align-items: center;
             }
             
-            .social-btn {
+            .social-btn-static {
                 width: 100%;
                 max-width: 280px;
                 justify-content: center;
@@ -656,20 +780,32 @@
 </head>
 <body>
 
+    <!-- Floating Social Media Bar -->
+    <div class="floating-socials" id="floatingSocials">
+        <div class="social-toggle" onclick="toggleSocials()">
+            <i class="fas fa-chevron-right" id="toggleIcon"></i>
+        </div>
+        <div class="social-icons-wrapper">
+            <a href="https://github.com/Asadjevan" target="_blank" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.kaggle.com/asadjevan" target="_blank" class="social-icon" aria-label="Kaggle"><i class="fab fa-kaggle"></i></a>
+            <a href="https://youtube.com/@asadjevan" target="_blank" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <!-- Correct X Logo -->
+            <a href="https://x.com/Asadjevan" target="_blank" class="social-icon" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://linkedin.com/in/asadjevan" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:contact@asadjevan.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+    </div>
+
     <!-- Navigation -->
     <nav id="navbar">
         <div class="container nav-content">
             <a href="#hero" class="logo-container">
-                <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="100" height="100" rx="20" fill="#111111"/>
-                    <path d="M30 75L45 25H55L70 75H58L55 63H45L42 75H30ZM48 53H52L50 43L48 53Z" fill="#F9F8F6"/>
-                    <path d="M72 25H82V62C82 70 77 75 68 75H60V65H67C69 65 72 64 72 62V25Z" fill="#F9F8F6"/>
-                </svg>
+                <div class="logo-mark"></div>
                 <span class="logo-text">Asad Jevan</span>
             </a>
             <div class="nav-links" id="navLinks">
                 <a href="#about" onclick="closeMenu()">About</a>
-                <a href="#skills" onclick="closeMenu()">Skills</a>
+                <a href="#tech" onclick="closeMenu()">Tech</a>
                 <a href="#projects" onclick="closeMenu()">Projects</a>
                 <a href="#contact" onclick="closeMenu()">Contact</a>
             </div>
@@ -687,7 +823,7 @@
             <!-- LEFT SIDE: INFO -->
             <div class="hero-text reveal">
                 <h1>Asad Jevan</h1>
-                <h2>AI Student | Developer | Founder</h2>
+                <h2>Artificial Intelligence Student | Developer | Founder</h2>
                 <p>Building technology, exploring AI, software, digital media, and ideas shaping the future. I specialize in Artificial Intelligence, Technology, Digital Innovation, and Creative Projects.</p>
                 <div class="btn-group">
                     <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -697,7 +833,6 @@
 
             <!-- RIGHT SIDE: IMAGE -->
             <div class="hero-image reveal">
-                <!-- Make sure a.png is in the exact same folder as this HTML file -->
                 <img src="a.png" 
                      onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop';" 
                      alt="Asad Jevan Portrait">
@@ -720,59 +855,106 @@
             <h2 class="section-title">About Me</h2>
             <div class="about-grid">
                 <div class="about-text">
-                    <p>I am an Artificial Intelligence student passionate about AI, machine learning, software development, and digital innovation. I explore how technology connects with society through research, creativity, and storytelling.</p>
+                    <p>I am an Artificial Intelligence student interested in understanding and building the technologies shaping the future.</p>
+                    <p>My focus is AI, software, and digital innovation, while also exploring broader questions about society, morality, philosophy, theology, politics, and human progress.</p>
+                    <p>I enjoy researching complex topics, comparing different perspectives, and creating projects that combine technology, creativity, and communication.</p>
                 </div>
                 <div>
+                    <h3 style="margin-bottom: 1rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.05em;">Identity & Interests</h3>
                     <div class="interests-list">
                         <span>Artificial Intelligence</span>
                         <span>Machine Learning</span>
                         <span>Software Development</span>
                         <span>Web Development</span>
                         <span>Game Development</span>
-                        <span>Philosophy & Theology</span>
+                        <span>Semiconductor Technology</span>
+                        <span>Future Computing</span>
+                        <span>Internet & Digital Culture</span>
+                        <span>Politics & Geopolitics</span>
+                        <span>Theology & Philosophy</span>
+                        <span>Morality & Ethics</span>
                         <span>Debate & Critical Thinking</span>
+                        <span>Storytelling & Media</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills">
+    <!-- Technology Interests -->
+    <section id="tech" style="background-color: var(--surface-color);">
         <div class="container reveal">
-            <h2 class="section-title">Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>AI & Data</h3>
+            <h2 class="section-title">Technology & Knowledge Interests</h2>
+            
+            <div class="tech-grid">
+                <!-- AI Card -->
+                <div class="tech-card">
+                    <h3>Artificial Intelligence</h3>
                     <ul>
-                        <li>Artificial Intelligence</li>
-                        <li>Machine Learning</li>
-                        <li>Python</li>
-                        <li>Data Analysis</li>
+                        <li>Generative AI & LLMs</li>
+                        <li>AI Agents & Robotics</li>
+                        <li>Computer Vision</li>
+                        <li>Deep Learning & AI Safety</li>
+                        <li>Future of AI</li>
+                    </ul>
+                    <h4>Following:</h4>
+                    <ul>
+                        <li>OpenAI, Google DeepMind, Anthropic</li>
+                        <li>Hugging Face, arXiv AI papers</li>
                     </ul>
                 </div>
-                <div class="skill-card">
-                    <h3>Development</h3>
+
+                <!-- Semiconductors Card -->
+                <div class="tech-card">
+                    <h3>Semiconductor & Chip Tech</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">Interested in semiconductor innovation, AI hardware, and the future of computing.</p>
                     <ul>
-                        <li>HTML, CSS, JavaScript</li>
-                        <li>WordPress & WooCommerce</li>
-                        <li>Web Development</li>
+                        <li>TSMC, ASML, Samsung, Intel, NVIDIA</li>
+                        <li>Fabrication & Process Nodes (3nm, 2nm)</li>
+                        <li>EUV Lithography & HBM</li>
+                        <li>GPUs & AI Accelerators</li>
+                    </ul>
+                    <h4>Resources:</h4>
+                    <ul>
+                        <li>IEEE Spectrum, Semiconductor Engineering</li>
+                        <li>MIT Technology Review</li>
                     </ul>
                 </div>
-                <div class="skill-card">
-                    <h3>Creative</h3>
+
+                <!-- Future Tech Card -->
+                <div class="tech-card">
+                    <h3>Future Technology</h3>
                     <ul>
-                        <li>Video Editing</li>
-                        <li>Content Creation</li>
-                        <li>Digital Media</li>
+                        <li>Quantum & Edge Computing</li>
+                        <li>Neuromorphic & Optical Computing</li>
+                        <li>Humanoid Robotics & Automation</li>
+                        <li>Cybersecurity & Digital Privacy</li>
+                        <li>Web Evolution & Online Communities</li>
                     </ul>
                 </div>
-                <div class="skill-card">
-                    <h3>Business</h3>
+
+                <!-- Politics & Philosophy Card -->
+                <div class="tech-card">
+                    <h3>Global Discussions & Ethics</h3>
                     <ul>
-                        <li>Entrepreneurship</li>
-                        <li>Digital Marketing</li>
-                        <li>Brand Development</li>
+                        <li>Geopolitics & Tech Policy</li>
+                        <li>US-China Tech Competition</li>
+                        <li>AI Regulation & Governance</li>
+                        <li>Theology & Moral Questions</li>
+                        <li>Science and Belief Discussions</li>
+                    </ul>
+                    <p style="font-size: 0.85rem; margin-top: 1rem; font-style: italic; color: var(--text-secondary);">"I explore questions at the intersection of technology, ethics, philosophy, and human values."</p>
+                </div>
+
+                <!-- Debate Card -->
+                <div class="tech-card">
+                    <h3>Debate & Communication</h3>
+                    <ul>
+                        <li>Research & Argument Analysis</li>
+                        <li>Critical Thinking</li>
+                        <li>Public Discussion</li>
+                        <li>Explaining Complex Ideas</li>
+                        <li>Understanding Opposing Viewpoints</li>
                     </ul>
                 </div>
             </div>
@@ -783,53 +965,121 @@
     <section id="projects">
         <div class="container reveal">
             <h2 class="section-title">Projects</h2>
+            
+            <!-- Completed / Real Projects -->
+            <h3 class="project-category-title">Completed / Real Projects</h3>
             <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Romaannexus</h3>
+                    <p><strong>Founder.</strong> A digital solutions company focused on website development, e-commerce solutions, digital advertising, media editing, and online business solutions.</p>
+                    <div class="project-tags">
+                        <span>Business</span>
+                        <span>Web Dev</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Savia Pakistan</h3>
+                    <p>A fully functional e-commerce fashion store built using WordPress and WooCommerce.</p>
+                    <div class="project-tags">
+                        <span>WordPress</span>
+                        <span>WooCommerce</span>
+                        <span>E-Commerce</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Projects -->
+            <h3 class="project-category-title">AI Projects</h3>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Machine Learning Classification</h3>
+                    <p>A collection of ML projects including Decision Trees, SVM Models, and comprehensive Data Analysis exercises.</p>
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>ML</span>
+                        <span>Kaggle</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Development Ideas -->
+            <h3 class="project-category-title">Game Development Concepts</h3>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Dispatch Game</h3>
+                    <p>Simulation/game concept currently in the planning and early development phase.</p>
+                    <div class="project-tags">
+                        <span>Simulation</span>
+                    </div>
+                    <span class="status-badge dev">In Development</span>
+                </div>
+
+                <div class="project-card">
+                    <h3>World Map Guess Game</h3>
+                    <p>An educational geography game concept aimed at making learning interactive.</p>
+                    <div class="project-tags">
+                        <span>Educational</span>
+                    </div>
+                    <span class="status-badge dev">In Development</span>
+                </div>
+
+                <div class="project-card">
+                    <h3>Nabi Game</h3>
+                    <p>A story-based educational game concept focused on history and storytelling.</p>
+                    <div class="project-tags">
+                        <span>Story-based</span>
+                    </div>
+                    <span class="status-badge dev">In Development</span>
+                </div>
                 
                 <div class="project-card">
-                    <div class="project-content">
-                        <span class="project-category">AI Projects</span>
-                        <h3>Machine Learning Classification</h3>
-                        <p>Decision Trees, SVM Models, and comprehensive Data Analysis exercises.</p>
+                    <h3>Shooting Game</h3>
+                    <p>Gameplay development experiment focusing on mechanics and user engagement.</p>
+                    <div class="project-tags">
+                        <span>Action</span>
                     </div>
+                    <span class="status-badge dev">In Development</span>
                 </div>
-
-                <div class="project-card">
-                    <div class="project-content">
-                        <span class="project-category">Web Projects</span>
-                        <h3>Savia Pakistan</h3>
-                        <p>A fully functional e-commerce fashion store built using WordPress and WooCommerce.</p>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-content">
-                        <span class="project-category">Business</span>
-                        <h3>Romaannexus</h3>
-                        <p>Digital solutions company focused on website development, advertising, and media services.</p>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-content">
-                        <span class="project-category">Game Development</span>
-                        <h3>Game Prototypes</h3>
-                        <p>Developing concepts including Dispatch Game, Word Map Guess, and Nabi Game.</p>
-                        <span class="status-badge dev">In Development</span>
-                    </div>
-                </div>
-
             </div>
+
         </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience">
+    <!-- Daily Sources Section -->
+    <section id="sources" style="background-color: var(--surface-color);">
         <div class="container reveal">
-            <h2 class="section-title">Experience</h2>
-            <div class="experience-card">
-                <h3>Founder</h3>
-                <span class="role">Romaannexus</span>
-                <p>Building a digital solutions company focused on websites, e-commerce, digital advertising, and technology services. Leading brand development to deliver high-end technological solutions.</p>
+            <h2 class="section-title">Daily Tech Sources</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Sources I follow to stay updated on technology, research, and global affairs.</p>
+            
+            <div class="sources-grid">
+                <div class="source-box">
+                    <h4>AI + Research</h4>
+                    <ul>
+                        <li>OpenAI News</li>
+                        <li>Google DeepMind</li>
+                        <li>Anthropic</li>
+                        <li>Hugging Face</li>
+                        <li>arXiv</li>
+                    </ul>
+                </div>
+                <div class="source-box">
+                    <h4>Engineering & Deep Tech</h4>
+                    <ul>
+                        <li>IEEE Spectrum</li>
+                        <li>MIT Technology Review</li>
+                        <li>Semiconductor Engineering</li>
+                    </ul>
+                </div>
+                <div class="source-box">
+                    <h4>General Technology</h4>
+                    <ul>
+                        <li>Ars Technica</li>
+                        <li>TechCrunch</li>
+                        <li>The Verge</li>
+                        <li>Wired</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
@@ -840,23 +1090,24 @@
             <h2>Let's Connect</h2>
             <p>Whether you want to discuss AI, technology, philosophy, or collaborate on a project, feel free to reach out.</p>
             
-            <div class="social-links">
-                <a href="https://github.com/Asadjevan" target="_blank" class="social-btn">
+            <div class="social-links-static">
+                <a href="https://github.com/Asadjevan" target="_blank" class="social-btn-static">
                     <i class="fab fa-github"></i> GitHub
                 </a>
-                <a href="https://www.kaggle.com/asadjevan" target="_blank" class="social-btn">
+                <a href="https://www.kaggle.com/asadjevan" target="_blank" class="social-btn-static">
                     <i class="fab fa-kaggle"></i> Kaggle
                 </a>
-                <a href="https://youtube.com/@asadjevan" target="_blank" class="social-btn">
+                <a href="https://youtube.com/@asadjevan" target="_blank" class="social-btn-static">
                     <i class="fab fa-youtube"></i> YouTube
                 </a>
-                <a href="https://x.com/Asadjevan" target="_blank" class="social-btn">
+                <!-- Correct X Logo -->
+                <a href="https://x.com/Asadjevan" target="_blank" class="social-btn-static">
                     <i class="fab fa-x-twitter"></i> X
                 </a>
-                <a href="https://linkedin.com/in/asadjevan" target="_blank" class="social-btn">
+                <a href="https://linkedin.com/in/asadjevan" target="_blank" class="social-btn-static">
                     <i class="fab fa-linkedin"></i> LinkedIn
                 </a>
-                <a href="mailto:contact@asadjevan.com" class="social-btn">
+                <a href="mailto:contact@asadjevan.com" class="social-btn-static">
                     <i class="fas fa-envelope"></i> Email
                 </a>
             </div>
@@ -866,12 +1117,28 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>Asad Jevan — AI, Technology & Creative Innovation &copy; 2024</p>
+            <p>Asad Jevan &copy; 2024. All rights reserved.</p>
         </div>
     </footer>
 
     <!-- JavaScript -->
     <script>
+        // Toggle Floating Social Bar
+        function toggleSocials() {
+            const socials = document.getElementById('floatingSocials');
+            const icon = document.getElementById('toggleIcon');
+            
+            socials.classList.toggle('hidden-socials');
+            
+            if (socials.classList.contains('hidden-socials')) {
+                icon.classList.remove('fa-chevron-right');
+                icon.classList.add('fa-chevron-left');
+            } else {
+                icon.classList.remove('fa-chevron-left');
+                icon.classList.add('fa-chevron-right');
+            }
+        }
+
         // Mobile Menu Toggle
         function toggleMenu() {
             const navLinks = document.getElementById('navLinks');
@@ -919,4 +1186,4 @@
         });
     </script>
 </body>
-</html>
+    </html> 
