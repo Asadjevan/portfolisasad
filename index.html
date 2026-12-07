@@ -295,6 +295,7 @@
             object-fit: cover;
             aspect-ratio: 4/5;
             border: 1px solid var(--border);
+            background-color: #eaeaea; /* Fallback background color before image loads */
         }
 
         .hero-image img:hover {
@@ -760,8 +761,11 @@
                 </div>
             </div>
             <div class="hero-image reveal">
-                <!-- Your image source is set to a.png -->
-                <img src="a.png" alt="Asad Jevan Portrait" id="profile-pic">
+                <!-- The browser will look for "a.png". If it fails, it loads the fallback URL. -->
+                <img src="a.png" 
+                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop';" 
+                     alt="Asad Jevan Portrait" 
+                     id="profile-pic">
             </div>
         </div>
     </section>
