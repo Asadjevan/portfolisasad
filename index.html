@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asad Jevan | AI Student & Developer</title>
-    <meta name="description" content="Asad Jevan - AI Student, Developer, and Founder of Romaannexus. Building technology, exploring AI, software, digital media, and ideas shaping the future.">
+    <meta name="description" content="Asad Jevan - AI Student, Developer, Founder, and Debater. Building technology, exploring AI, software, and ideas shaping the future.">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome Icons (Includes the new X logo) -->
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -337,6 +337,12 @@
             transition: var(--transition);
         }
 
+        .social-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
         .social-icon:hover {
             background: var(--accent);
             color: var(--surface-color);
@@ -369,37 +375,90 @@
             transform: translate(100%, -50%);
         }
 
-        /* --- Quote Section --- */
-        .quote-section {
-            padding: 3.5rem 0;
+        /* ========================================= */
+        /* --- WISDOM & REFLECTIONS (ISLAMIC ACCORD) --- */
+        /* ========================================= */
+        .wisdom-section {
+            padding: 6rem 0;
             background-color: var(--surface-color);
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
             text-align: center;
         }
 
-        .quote-content {
-            max-width: 700px;
-            margin: 0 auto;
+        .wisdom-header {
+            margin-bottom: 3.5rem;
         }
 
-        .quote-content blockquote {
-            font-family: var(--font-heading);
-            font-size: 1.3rem;
-            font-weight: 500;
-            line-height: 1.5;
+        .wisdom-header h2 {
+            font-size: 2rem;
             margin-bottom: 1rem;
-            color: var(--text-primary);
         }
 
-        .quote-content cite {
+        .wisdom-header p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* Minimalist Islamic Arch/Geometric inspired grid */
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+
+        .quote-card {
+            background: var(--bg-color);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            position: relative;
+            transition: var(--transition);
+            /* Subtle inner border for an elegant, framed look */
+            box-shadow: inset 0 0 0 4px var(--bg-color), inset 0 0 0 5px var(--border);
+        }
+
+        .quote-card:hover {
+            transform: translateY(-5px);
+            box-shadow: inset 0 0 0 4px var(--bg-color), inset 0 0 0 5px var(--accent), var(--shadow-hover);
+        }
+
+        /* Decorative Quote Mark */
+        .quote-card::before {
+            content: '”';
+            font-family: 'Space Grotesk', serif;
+            font-size: 5rem;
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            color: var(--border);
+            opacity: 0.5;
+            line-height: 1;
+        }
+
+        .quote-card p {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.6;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-card cite {
             font-family: var(--font-body);
             font-size: 0.85rem;
-            font-weight: 500;
-            font-style: normal;
+            font-weight: 600;
             color: var(--text-secondary);
             text-transform: uppercase;
             letter-spacing: 0.1em;
+            display: block;
+            text-align: right;
         }
 
         /* --- About Section --- */
@@ -632,6 +691,12 @@
             font-size: 0.9rem;
         }
 
+        .social-btn-static svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
         .social-btn-static:hover {
             background: var(--accent);
             color: var(--surface-color);
@@ -727,6 +792,14 @@
                 transform: translateY(-50%);
                 border-radius: 8px 0 0 8px;
             }
+            
+            .quote-card {
+                text-align: center;
+            }
+            
+            .quote-card cite {
+                text-align: center;
+            }
         }
 
         @media (max-width: 768px) {
@@ -789,8 +862,14 @@
             <a href="https://github.com/Asadjevan" target="_blank" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
             <a href="https://www.kaggle.com/asadjevan" target="_blank" class="social-icon" aria-label="Kaggle"><i class="fab fa-kaggle"></i></a>
             <a href="https://youtube.com/@asadjevan" target="_blank" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-            <!-- Correct X Logo -->
-            <a href="https://x.com/Asadjevan" target="_blank" class="social-icon" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+            
+            <!-- Exact X Logo SVG -->
+            <a href="https://x.com/Asadjevan" target="_blank" class="social-icon" aria-label="X">
+                <svg viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                </svg>
+            </a>
+            
             <a href="https://linkedin.com/in/asadjevan" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
             <a href="mailto:contact@asadjevan.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
@@ -805,6 +884,7 @@
             </a>
             <div class="nav-links" id="navLinks">
                 <a href="#about" onclick="closeMenu()">About</a>
+                <a href="#wisdom" onclick="closeMenu()">Wisdom</a>
                 <a href="#tech" onclick="closeMenu()">Tech</a>
                 <a href="#projects" onclick="closeMenu()">Projects</a>
                 <a href="#contact" onclick="closeMenu()">Contact</a>
@@ -823,8 +903,8 @@
             <!-- LEFT SIDE: INFO -->
             <div class="hero-text reveal">
                 <h1>Asad Jevan</h1>
-                <h2>Artificial Intelligence Student | Developer | Founder</h2>
-                <p>Building technology, exploring AI, software, digital media, and ideas shaping the future. I specialize in Artificial Intelligence, Technology, Digital Innovation, and Creative Projects.</p>
+                <h2>AI Student | Developer | Founder | Debater</h2>
+                <p>Building technology, exploring AI, software, digital media, and ideas shaping the future. I specialize in Artificial Intelligence, Technology, Digital Innovation, and Creative Projects, while exploring the deeper connections between tech, ethics, and human progress.</p>
                 <div class="btn-group">
                     <a href="#projects" class="btn btn-primary">View Projects</a>
                     <a href="#contact" class="btn btn-secondary">Contact Me</a>
@@ -841,11 +921,30 @@
         </div>
     </section>
 
-    <!-- Prophet's Life Lesson Quote -->
-    <section class="quote-section reveal">
-        <div class="container quote-content">
-            <blockquote>"The best among you are those who have the best manners and character."</blockquote>
-            <cite>— Prophet Muhammad (ﷺ)</cite>
+    <!-- WISDOM & REFLECTIONS SECTION (Islamic Accord) -->
+    <section id="wisdom" class="wisdom-section">
+        <div class="container reveal">
+            <div class="wisdom-header">
+                <h2 class="section-title" style="display: inline-block; text-align: center;">Wisdom & Reflections</h2>
+                <p>Words of profound wisdom from Prophet Muhammad (ﷺ) that inspire character, peace, and a balanced perspective on life and technology.</p>
+            </div>
+            
+            <div class="quotes-grid">
+                <div class="quote-card">
+                    <p>"The best among you are those who have the best manners and character."</p>
+                    <cite>— Prophet Muhammad (ﷺ)</cite>
+                </div>
+                
+                <div class="quote-card">
+                    <p>"Kindness is a mark of faith, and whoever is not kind has no faith."</p>
+                    <cite>— Prophet Muhammad (ﷺ)</cite>
+                </div>
+
+                <div class="quote-card">
+                    <p>"Do not consider any act of goodness as trivial, even meeting your brother with a cheerful face."</p>
+                    <cite>— Prophet Muhammad (ﷺ)</cite>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -857,7 +956,7 @@
                 <div class="about-text">
                     <p>I am an Artificial Intelligence student interested in understanding and building the technologies shaping the future.</p>
                     <p>My focus is AI, software, and digital innovation, while also exploring broader questions about society, morality, philosophy, theology, politics, and human progress.</p>
-                    <p>I enjoy researching complex topics, comparing different perspectives, and creating projects that combine technology, creativity, and communication.</p>
+                    <p>As a debater and critical thinker, I enjoy researching complex topics, comparing different perspectives, and creating projects that combine technology, creativity, and communication.</p>
                 </div>
                 <div>
                     <h3 style="margin-bottom: 1rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.05em;">Identity & Interests</h3>
@@ -1100,10 +1199,14 @@
                 <a href="https://youtube.com/@asadjevan" target="_blank" class="social-btn-static">
                     <i class="fab fa-youtube"></i> YouTube
                 </a>
-                <!-- Correct X Logo -->
+                
+                <!-- Exact X Logo SVG for Static Button -->
                 <a href="https://x.com/Asadjevan" target="_blank" class="social-btn-static">
-                    <i class="fab fa-x-twitter"></i> X
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                    </svg> X
                 </a>
+                
                 <a href="https://linkedin.com/in/asadjevan" target="_blank" class="social-btn-static">
                     <i class="fab fa-linkedin"></i> LinkedIn
                 </a>
@@ -1186,4 +1289,4 @@
         });
     </script>
 </body>
-    </html> 
+</html>
