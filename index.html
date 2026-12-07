@@ -25,7 +25,7 @@
             --border: #E5E5E5;
             --font-heading: 'Space Grotesk', sans-serif;
             --font-body: 'Inter', sans-serif;
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
             --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
             --shadow-hover: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
         }
@@ -185,7 +185,7 @@
             overflow: hidden;
         }
 
-        /* Subtle tech background animation */
+        /* Calm subtle tech background */
         .bg-grid {
             position: absolute;
             top: 0;
@@ -198,18 +198,12 @@
             z-index: -1;
             mask-image: radial-gradient(circle at center, black, transparent 80%);
             -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
-            animation: pulseGrid 6s infinite alternate;
-        }
-
-        @keyframes pulseGrid {
-            0% { opacity: 0.2; transform: scale(1); }
-            100% { opacity: 0.5; transform: scale(1.05); }
         }
 
         .hero-content {
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 4rem;
+            grid-template-columns: 1.2fr 0.8fr; /* Info on left, image on right */
+            gap: 5rem;
             align-items: center;
         }
 
@@ -262,7 +256,8 @@
         .btn-primary:hover {
             background-color: transparent;
             color: var(--accent);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
         }
 
         .btn-secondary {
@@ -274,34 +269,73 @@
         .btn-secondary:hover {
             background-color: var(--accent);
             color: var(--surface-color);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
         }
 
         .hero-image {
             position: relative;
             display: flex;
-            justify-content: center;
+            justify-content: flex-end; /* Pushes image to the right */
         }
 
-        /* Image formatting for PC and Mobile */
+        /* Premium Image Styling */
         .hero-image img {
             width: 100%;
-            max-width: 420px;
+            max-width: 400px;
             height: auto;
-            border-radius: 20px;
-            box-shadow: var(--shadow);
-            filter: grayscale(10%) contrast(1.05);
+            border-radius: 24px;
+            box-shadow: var(--shadow-hover);
             transition: var(--transition);
             object-fit: cover;
             aspect-ratio: 4/5;
             border: 1px solid var(--border);
-            background-color: #eaeaea; /* Fallback background color before image loads */
+            background-color: #eaeaea;
         }
 
         .hero-image img:hover {
-            filter: grayscale(0%) contrast(1);
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        /* --- Quote Section --- */
+        .quote-section {
+            padding: 4rem 0;
+            background-color: var(--surface-color);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .quote-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .quote-content i {
+            font-size: 2rem;
+            color: var(--text-secondary);
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+
+        .quote-content blockquote {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .quote-content cite {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 500;
+            font-style: normal;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
         }
 
         /* --- About Section --- */
@@ -603,11 +637,11 @@
             font-size: 1.2rem;
         }
 
-        /* --- Animations (Scroll Reveal) --- */
+        /* --- Calm Animations (Scroll Reveal) --- */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
         .reveal.active {
@@ -620,7 +654,7 @@
             .hero-content, .about-grid {
                 grid-template-columns: 1fr;
                 text-align: center;
-                gap: 3rem;
+                gap: 4rem;
             }
 
             .hero-text h1 {
@@ -649,9 +683,17 @@
                 justify-content: center;
             }
 
+            /* Image stacks below text on mobile */
+            .hero-image {
+                justify-content: center;
+            }
+
             .hero-image img {
-                max-width: 350px;
-                margin: 0 auto;
+                max-width: 320px;
+            }
+            
+            .quote-content blockquote {
+                font-size: 1.3rem;
             }
         }
 
@@ -747,7 +789,7 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section (Info Left, Image Right) -->
     <section id="hero">
         <div class="bg-grid"></div>
         <div class="container hero-content">
@@ -761,12 +803,21 @@
                 </div>
             </div>
             <div class="hero-image reveal">
-                <!-- The browser will look for "a.png". If it fails, it loads the fallback URL. -->
+                <!-- The browser looks for "a.png". If it fails, it loads the placeholder URL so it never looks blank. -->
                 <img src="a.png" 
                      onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop';" 
                      alt="Asad Jevan Portrait" 
                      id="profile-pic">
             </div>
+        </div>
+    </section>
+
+    <!-- Prophet's Life Lesson Quote -->
+    <section class="quote-section reveal">
+        <div class="container quote-content">
+            <i class="fas fa-quote-left"></i>
+            <blockquote>"The best among you are those who have the best manners and character."</blockquote>
+            <cite>— Prophet Muhammad (ﷺ)</cite>
         </div>
     </section>
 
@@ -990,11 +1041,11 @@
             }
         });
 
-        // Scroll Reveal Animation using IntersectionObserver
+        // Calm Scroll Reveal Animation
         const revealElements = document.querySelectorAll('.reveal');
 
         const revealOptions = {
-            threshold: 0.15,
+            threshold: 0.1,
             rootMargin: "0px 0px -50px 0px"
         };
 
@@ -1014,4 +1065,4 @@
         });
     </script>
 </body>
-</html>
+                    </html>
